@@ -1,0 +1,32 @@
+
+name: Simple GitHub Actions Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Basic Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Print Hello Message
+        run: echo "Hello! GitHub Actions is working."
+
+      - name: Check Current Date
+        run: date
+
+      - name: List Repository Files
+        run: ls -la
+
+      - name: Test Success
+        run: echo "Workflow completed successfully!"
